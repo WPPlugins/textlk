@@ -1,0 +1,80 @@
+/*! Text.lk OTP widget — (c) Text.lk. GPLv2 or later. */
+.textlk-otp{margin:0 0 1em}
+.textlk-otp-row{margin:0 0 .5em}
+.textlk-otp .textlk-otp-code label{display:block;margin-bottom:.35em}
+.textlk-otp .textlk-otp-code input{width:100%;max-width:11em;border:1px solid rgba(0,0,0,.35);border-radius:4px;background:#fff;box-sizing:border-box;padding:.45em .7em;font-size:1.25rem;letter-spacing:.3em;font-variant-numeric:tabular-nums}
+.textlk-otp-status{margin:0;font-size:.9em;min-height:1.2em}
+.textlk-otp-status.is-ok{color:#1a7f37}
+.textlk-otp-status.is-error{color:#b32d2e}
+.textlk-otp [hidden]{display:none!important}
+
+.textlk-otp--block{margin:0 0 24px}
+.textlk-otp-for{font-weight:600;margin:0 0 8px}
+
+/* Branded look (Settings → OTP → Appearance). Default is the theme's own buttons. */
+.textlk-otp--branded{--textlk-accent:#0070d6;--textlk-on-accent:#fff;--textlk-radius:6px}
+.textlk-otp--branded .textlk-otp-send{background:var(--textlk-accent);border:1px solid var(--textlk-accent);color:var(--textlk-on-accent);border-radius:var(--textlk-radius);padding:.75em 1.4em;font-size:1rem;font-weight:600;line-height:1.3;cursor:pointer;box-shadow:none;text-shadow:none}
+.textlk-otp--branded .textlk-otp-send:hover:not(:disabled){filter:brightness(.92)}
+.textlk-otp--branded .textlk-otp-send:focus-visible{outline:2px solid var(--textlk-accent);outline-offset:2px}
+.textlk-otp--branded .textlk-otp-send:disabled{opacity:.6;cursor:default}
+.textlk-otp--branded .textlk-otp-code input{border-radius:var(--textlk-radius)}
+
+/* Phone input with country flag + code (Sri Lanka only for now) */
+.textlk-tel{display:flex;align-items:stretch;width:100%;max-width:100%}
+.textlk-tel-cc{display:inline-flex;align-items:center;gap:.35em;padding:0 .7em;white-space:nowrap;border:1px solid rgba(0,0,0,.18);border-right:0;border-radius:4px 0 0 4px;background:rgba(0,0,0,.04);font-variant-numeric:tabular-nums;user-select:none}
+.textlk-flag{font-size:1.2em;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.textlk-tel input[type=tel]{flex:1 1 auto;min-width:0;width:auto;margin:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.textlk-tel .screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+/* Popup (native <dialog>) */
+.textlk-otp--popup{margin:0}
+.textlk-dialog{position:fixed;inset:0;margin:auto;height:fit-content;width:100%;max-width:min(400px,calc(100vw - 32px));padding:0;border:0;border-radius:16px;background:#fff;color:#1d2327;box-shadow:0 20px 60px rgba(10,29,92,.28)}
+.textlk-dialog::backdrop{background:rgba(10,29,92,.45);backdrop-filter:blur(2px)}
+.textlk-dialog-inner{position:relative;padding:28px 24px 20px}
+.textlk-dialog-close{position:absolute;top:6px;right:8px;padding:6px 10px;border:0;background:none;color:inherit;font-size:26px;line-height:1;opacity:.55;cursor:pointer}
+.textlk-dialog-close:hover,.textlk-dialog-close:focus-visible{opacity:1}
+.textlk-dialog-title{margin:0 0 .35em;font-size:1.25em;font-weight:700;line-height:1.3}
+.textlk-dialog-to{margin:0 0 1em;color:#50575e}
+.textlk-dialog-to strong{color:#1d2327;white-space:nowrap}
+.textlk-link{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.textlk-dialog .textlk-otp-code label{display:block;margin-bottom:.35em;font-weight:600}
+.textlk-dialog .textlk-otp-code input{width:100%;max-width:none;box-sizing:border-box;padding:.45em .2em .45em .75em;font-size:1.6em;text-align:center;letter-spacing:.5em;font-variant-numeric:tabular-nums}
+.textlk-dialog .textlk-otp-row{margin:0 0 .75em}
+.textlk-dialog .textlk-otp-captcha{margin:0 0 .75em}
+.textlk-otp--branded .textlk-dialog{border-top:5px solid var(--textlk-accent)}
+
+/* Login popup: error shown above the login form */
+.textlk-login-error{margin:0 0 16px;padding:12px;border-left:4px solid #d63638;background:#fff;color:#1d2327;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.textlk-login-error[hidden]{display:none}
+
+/* Code-entry forms (six boxes, switch links) */
+.textlk-signin-on > *:not(.textlk-signin){display:none!important}
+.textlk-signin[hidden],.textlk-step[hidden]{display:none!important}
+.textlk-signin .form-row{margin-bottom:1em}
+.textlk-signin-to{margin:0 0 .75em}
+.textlk-signin-to strong{white-space:nowrap}
+.textlk-boxes{display:flex;gap:8px;margin:0 0 1em}
+.textlk-box{width:2.6em;max-width:14%;height:3em;padding:0;text-align:center;font-size:1.3em;font-variant-numeric:tabular-nums;border:1px solid rgba(0,0,0,.25);border-radius:8px;background:#fff;color:#1d2327;box-sizing:border-box}
+.textlk-box:focus{outline:2px solid var(--textlk-accent,#0070d6);outline-offset:1px;border-color:transparent}
+.textlk-remember{margin:0 0 .5em}
+.textlk-signin-switch,.textlk-signin-back{margin:.5em 0 0;font-size:.95em}
+.textlk-otp--branded .textlk-primary{background:var(--textlk-accent);border:1px solid var(--textlk-accent);color:var(--textlk-on-accent);border-radius:var(--textlk-radius);padding:.75em 1.4em;font-size:1rem;font-weight:600;line-height:1.3}
+/* My Account prompt */
+.textlk-signin--link{margin:0 0 1.5em;padding:1.1em 1.2em;border:1px solid rgba(0,0,0,.12);border-left:4px solid var(--textlk-accent,#0070d6);border-radius:8px}
+.textlk-signin-title{margin:0 0 .25em;font-weight:700;font-size:1.1em}
+.textlk-signin-lead{margin:0 0 1em;opacity:.85}
+.textlk-signin--link .textlk-tel input[type=tel]{padding:.6em .8em;border:1px solid rgba(0,0,0,.25);border-left:0;border-radius:0 4px 4px 0;background:#fff;font-size:1em;line-height:1.4}
+.textlk-switch-btn{margin-top:.6em}
+.textlk-hint{display:block;margin-top:.3em;font-size:.85em;opacity:.75}
+.textlk-privacy{font-size:.85em;opacity:.85;margin:0 0 1em}
+/* wp-login.php */
+#loginform .textlk-signin .textlk-tel{margin:2px 0 16px}
+#loginform .textlk-signin .textlk-tel input{margin:0;font-size:20px;min-height:40px;padding:0 8px}
+#loginform .textlk-signin .button{float:none}
+#loginform .textlk-box{font-size:20px}
+/* Login popup and shortcode */
+.textlk-login-dialog{max-width:min(440px,calc(100vw - 32px))}
+.textlk-login-dialog .woocommerce-form-login{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.textlk-login-dialog .textlk-dialog-title{padding-right:32px}
+.textlk-login-box .woocommerce-form-login{max-width:440px}
+#loginform .textlk-signin .textlk-primary{background:#2271b1;border-color:#2271b1;color:#fff;min-height:32px;padding:0 14px}#loginform .textlk-signin .textlk-primary:hover{background:#135e96;border-color:#135e96;color:#fff}
